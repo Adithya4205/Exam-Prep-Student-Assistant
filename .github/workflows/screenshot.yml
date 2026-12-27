@@ -1,0 +1,36 @@
+name: Save the verified application screenshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/screenshot.yml']
+permissions:
+  contents: read
+jobs:
+  save:
+    if: github.event.before == 'bdab48649b634a2189e5de0251bcd679f486d4c3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs
+      - uses: actions/download-artifact@v4
+        with:
+          name: study-app
+          path: /tmp/demo-output
+          run-id: 52139384075
+          github-token: ${{ github.token }}
+      - name: Save this demo image to the repository
+        run: |
+          file /tmp/demo-output/study.png | grep 'PNG image data'
+          mkdir -p docs
+          cp /tmp/demo-output/study.png docs/study.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/study.png
+          git commit -m "Add screenshot of the running app"
+          git push origin HEAD:main
