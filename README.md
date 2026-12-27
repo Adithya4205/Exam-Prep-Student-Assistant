@@ -2,6 +2,10 @@
 
 An academic study app built with FastAPI, SQLite, React and TypeScript. This repository previously held a second driver project. The active driver project now lives in [ADAS](https://github.com/Adithya4205/ADAS).
 
+![Exam Prep dashboard with a sample lecture document and a question about linear regression](docs/study.png)
+
+[Browser test and API checks](https://github.com/Adithya4205/NEURO-DRIVE/actions/workflows/check.yml) run against a temporary account and sample notes. The screenshot shows the local answer mode.
+
 ## Start on macOS
 
 Use Python 3.10 or 3.11 and Node.js 22. Clone this repository, open the folder in VS Code and start two terminals at the repository root.
