@@ -1,0 +1,40 @@
+name: Study app checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: |
+          python -m pip install -r backend/requirements.txt playwright
+          python -m playwright install chromium
+          cd backend
+          python smoke.py
+      - name: Run the study app and capture the dashboard
+        run: |
+          (cd backend && python -m uvicorn app:app --host 127.0.0.1 --port 8000) &
+          (cd frontend && npm run dev -- --host 127.0.0.1) &
+          curl --retry 12 --retry-delay 1 --retry-connrefused -fsSL http://127.0.0.1:8000/health
+          curl --retry 12 --retry-delay 1 --retry-connrefused -fsSL http://127.0.0.1:5173/ >/dev/null
+          python screenshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-app
+          path: screens/*.png
+          retention-days: 7
