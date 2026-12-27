@@ -1,14 +1,21 @@
 # Exam Prep · Student Assistant
 
-An academic study app built with FastAPI, SQLite, React and TypeScript. This repository previously held a second driver project. The active driver project now lives in [ADAS](https://github.com/Adithya4205/ADAS).
+Exam Prep helps students turn lecture notes into practice quizzes and find answers in their documents. It uses FastAPI, SQLite, React and TypeScript.
 
 ![Exam Prep dashboard with a sample lecture document and a question about linear regression](docs/study.png)
 
-[Browser test and API checks](https://github.com/Adithya4205/NEURO-DRIVE/actions/workflows/check.yml) run against a temporary account and sample notes. The screenshot shows the local answer mode.
+[Browser test and API checks](https://github.com/Adithya4205/Exam-Prep-Student-Assistant/actions/workflows/check.yml) run against a temporary account and sample notes. The screenshot shows the local answer mode.
 
 ## Start on macOS
 
-Use Python 3.10 or 3.11 and Node.js 22. Clone this repository, open the folder in VS Code and start two terminals at the repository root.
+Use Python 3.10 or 3.11 and Node.js 22. Clone the project and open the folder in VS Code.
+
+```bash
+git clone https://github.com/Adithya4205/Exam-Prep-Student-Assistant.git
+cd Exam-Prep-Student-Assistant
+```
+
+Start two terminals at the repository root.
 
 **Terminal 1 — API**
 
